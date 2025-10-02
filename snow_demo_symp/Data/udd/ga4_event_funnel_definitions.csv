@@ -1,0 +1,19 @@
+﻿EVENT_NAME_GROUP_ORDER,EVENT_NAME_GROUP,EVENT_NAME
+100,Entry,session_start
+100,Entry,first_visit
+101,View,page_view
+101,View,view_promotion_list
+101,View,view_item
+200,Calculator start,calculator-start
+300,Calculator ongoing,calculator-form
+400,Calculator successful,calculator-successful
+500,View comparisons,view_item_list
+600,Select item,select_item
+650,Checkout process,begin_checkout
+651,Checkout process,checkout
+652,Login,login
+700,Purchase,purchase
+999,Other action,click
+999,Other action,click_promotion
+999,Other action,file_download
+999,Other action,view_search_results

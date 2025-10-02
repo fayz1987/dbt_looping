@@ -1,0 +1,29 @@
+product_category_key,product_category,vertical,country
+0,Unknown,Unknown,Unknown
+1,Unknown,Unknown,Sweden
+2,Unknown,Unknown,Norway
+3,Unknown,Unknown,Finland
+4,Energy,Energy,Sweden
+5,Energy,Energy,Norway
+6,Energy,Energy,Finland
+7,Accident,Insurance,Sweden
+8,Car,Insurance,Sweden
+9,Health,Insurance,Sweden
+10,Home,Insurance,Sweden
+11,Income Insurance,Insurance,Sweden
+12,Insurance,Insurance,Sweden
+13,Life,Insurance,Sweden
+14,Other,Insurance,Sweden
+15,Travel,Insurance,Sweden
+16,Mortgage,Loans,Sweden
+17,Mortgage,Loans,Norway
+18,Personal Finance,Loans,Sweden
+19,Personal Finance,Loans,Norway
+20,Personal Finance,Loans,Finland
+21,SME,Loans,Sweden
+22,SME,Loans,Norway
+23,SME,Loans,Finland
+24,EPI,EPI,Sweden
+25,Business,Insurance,Sweden
+26,Other,Energy,Sweden
+27,Business,Energy,Sweden

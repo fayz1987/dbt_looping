@@ -1,0 +1,7 @@
+date_key,month_of_year,ga_profile,business_unit,country,channel_grouping,channel,hostname,sessions,users,sap_channel,brand
+20221201,2022-12-01,88174014,Demo_Symp,Sweden,Paid Search - Non Brand,Paid Search,Demo_Symp.se,42747,35126,PPC Non Brand,Demo_Symp
+20221201,2022-12-01,88174014,Demo_Symp,Sweden,Paid Search - Branded,Paid Search,Demo_Symp.se,7607,4772,PPC-Brand,Demo_Symp
+20221201,2022-12-01,97825356,Demo_Symp,Norway,Paid Search - Non-brand,Paid Search,Demo_Symp.no,1921,1697,PPC Non Brand,Demo_Symp
+20221201,2022-12-01,97825356,Demo_Symp,Norway,Paid Search - Brand,Paid Search,Demo_Symp.no,252,194,PPC-Brand,Demo_Symp
+20221201,2022-12-01,97483585,Demo_Symp,Finland,Generic Paid Search,Paid Search,Demo_Symp.fi,4678,4031,PPC Non Brand,Demo_Symp
+20221201,2022-12-01,97483585,Demo_Symp,Finland,Branded Paid Search,Paid Search,Demo_Symp.fi,773,523,PPC-Brand,Demo_Symp

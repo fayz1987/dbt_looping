@@ -1,0 +1,15 @@
+SOURCE_SYSTEM,SOURCE_CHANNEL_OR_CHANNEL_GROUPING,SAP_CHANNEL,GA4_CHANNEL,New_Detailed_Channel,New_Channel,New_Channel_Group
+AARO,PRODUCTION,Advertising production,,Offline-TV,Offline,Offline
+AARO,WHITELABEL,Affiliates,,Whitelabel,Affiliates,Paid
+AARO,AFFILIATES,Affiliates,,Affiliates,Affiliates,Paid
+AARO,CSELCRM,Database,,Email,CRM,Organic
+AARO,CSINSCRM,Database,,Email,CRM,Organic
+AARO,CSZCRM,Database,,Email,CRM,Organic
+AARO,DM,Database,,Email,CRM,Organic
+AARO,ATLDIGITAL,Digital,,Offline-TV,Offline,Offline
+AARO,CSELDIG,Digital,,Offline-TV,Offline,Offline
+AARO,CSINSDIG,Digital,,Offline-TV,Offline,Offline
+AARO,CSZDIG,Digital,,Offline-TV,Offline,Offline
+AARO,DISPLAY,Digital,,Display,Digital Brand,Paid
+AARO,INTERNET,Digital,,Direct,Direct,Organic
+AARO,SOCIAL,Digital,,Social,Social,Paid

@@ -1,0 +1,33 @@
+version: 2
+
+exposures:
+  - name: sales
+    description: >
+      This is a dimensional model that feeds reports
+    type: dashboard
+    # TODO Provide a link to the PowerBi Dataset Here for traceability
+    #    url: https://app.powerbi.com/groups/7bdbc34e-6d13-a12-f7f24db616cd/reports/a5319c87-02c7-40a9-b99f-f504/ReportSection8a69d0bf4b6ba3bb566a
+    maturity: low
+    owner:
+      name: Robert Granfors
+      email: robert.granfors@crayon.com
+    depends_on:
+      - ref('dim_parts')
+      - ref('dim_suppliers')
+      - ref('fct_order_items')
+      - ref('fct_orders')
+      - ref('incremental_dim_orders')
+      - ref('non_transient_dim_customers')
+    tags:
+      - mart
+      - reports
+
+#models:
+#
+#  - name: dim_parts
+#    description: >
+#      The parts
+#    columns:
+#      - name: brand
+#        tests:
+#          - not_null

@@ -1,0 +1,210 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and undersGolds. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'snow_demo_symp'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'snow_demo_symp'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses","admin"]
+test-paths: ["tests"]
+seed-paths: ["Data"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+vars:
+  # This variable is used to create admin scripts under ./analysis
+  snowflake_users:
+    data_engineers:
+      - name: ZAMZAMF
+        email: fayz.zamzam@crayon.com
+        first_name: Fayz
+        last_name: Zamzam
+    analysts:
+      - name: GRANFORSR
+        email: robert.granfors@crayon.com
+        first_name: Robert
+        last_name: Granfors
+
+  # execution_date is used to update periodic snapshot table.
+  # should be set to something like 2021-03-20 when running from any orchestration tool like airflow or dagstar etc.
+  execution_date: '2024-08-25'
+  source_prefix: '' # This could be set to test_ to use sources with test-data
+  'dbt_date:time_zone': 'Europe/Stockholm'
+  #this can be used when generating guid and consolidating several data sources with redundancy
+  personal_identity_number_salt: V2hlcmUgd291bGQgd2UgYmUgd2l0aG91dCBzYWx0Pw==
+
+  # Some Silver variables that can be used in different transformation and configurations in dbt project
+  # for example use a specific value for a column when you run a transformation in a specific environment
+  # those variables can even be used for automatic tests and data quality policies
+  'bet_level': '0.002' # 0.2%
+  'bet_value': '1000' #
+  'Machine_Type_ID': '666'
+  'Location_ID': '106, 107'
+
+  Betting_machines_type_x:
+    - country_code: 'se'
+      country: 'Sweden'
+      data_controller: 'App_service_app_control'
+      prime_banks: '106, 107' # Hypotek/SBAB
+      timezone: 'Europe/Stockholm'
+      source: 'snabbare_kasino'
+    - country_code: 'no'
+      country: 'Norway'
+      data_controller: 'AWS_glue_APP'
+      prime_banks: '666' # no prime banks in Norway
+      timezone: 'Europe/Oslo'
+      source: 'something'
+
+
+  monitoring_source_configurations:
+    - model: m_opt_outs_sms
+      metric: sms
+    - model: m_opt_outs_letter
+      metric: letter
+    - model: m_opt_outs_email
+      metric: email
+    - model: m_benefit_agreements_se
+      metric: benefit_agreements_se
+  valid_countries:
+    - Sweden
+    - Norway
+    - Finland
+    - Denmark
+
+  valid_verticals:
+    - Office
+    - Loan
+    - betting
+    - B2B
+    - Unknown
+
+  valid_genders:
+    - Other
+    - Male
+    - Female
+    - Unknown
+
+  dbt_date:
+    time_zone: "Europe/Stockholm"
+    #this can be used for testing a guid value we are getting from a source system to insure data quality
+    valid_guid_format:
+      '''[0-9a-f]{8}\-[0-9a-f]{4}\-[0-9a-f]{4}\-[0-9a-f]{4}\-[0-9a-f]{12}'''
+
+  marts:
+    Sales:
+      dimensions:
+        custome_dim_demographics  :
+          - hahah
+        d_demographics:
+          source_model: bet_demand_v1
+          hash_key_name: hash_junk_key
+          columns:
+            - source: MEDIA
+              target: "Media"
+            - source: BRAND
+              target: "Brand"
+            - source: '"Lead/Full/Link"'
+              target: 'Lead/Full/Link'
+            - source: STATUS
+              target: "Application Status"
+            - source: SUB_STATUS
+              target: "Application Sub Status"
+            - source: PURPOSE
+              target: "bet Purpose"
+            - source: APP_CATEGORY
+              target: "Application Category"
+            - source: APP_TYPE
+              target: "Application Type"
+            - source: vertical
+              target: "Vertical"
+            - source: product_category
+              target: "Product Category"
+  # Tables without corresponding dbt models should be added to the
+  # whitelist to avoid being purged by purge_tables macro.
+  # Use '%' to whitelist any dbt target prefix
+
+  # Format: schema.table      - Exact schema match
+  #         %schema.table     - Match all schemas ignoring dbt target prefix
+
+  whitelisted_tables:
+    - "%UC_Checks_customers"
+
+  salesforce_marketing_cloud:
+    time_frame: '2020-01-01'
+    business_namespace: '6ebfc218-abe5-4c65-b42d-556a6af971b4'
+
+seeds:
+  snow_demo_symp:
+    gold:
+      +schema: Gold
+    silver:
+      +schema: Silver
+    udd:
+      +schema: udd
+#    +database: raw
+
+models:
+  snow_demo_symp:
+    +database: "{{ 'MARTS_PROD' if target.database == 'DEMO_SYMP_PROD' else 'MARTS_TEST' if target.database == 'DEMO_SYMP_TEST' else 'MARTS_DEV' }}"
+    monitoring:
+      +schema: monitoring
+
+    playground:
+      +tags:
+        - wip
+      +schema: playground
+
+    gold:
+      materialized: table
+      +schema: Gold
+
+      legacy:
+        +schema: Silver
+
+    marts:
+      +tags:
+        - mart
+      aggregates:
+        +schema: aggs
+        +materialized: table
+      intermediate:
+        +schema: intermed
+        +materialized: table
+      sales:
+        +schema: sales
+        +materialized: table
+#        internal:
+#          +grants:
+#            select:
+#            - FR_DATA_ANALYST
+#            - FR_REPORT_DEVELOPER
+    bronze:
+      +schema: bronze
+      +tags:
+        - layer:Silver_bronze
+      betting:
+        +tags:
+          - vertical:betting
+      loan:
+        +tags:
+          - vertical:loan
+
+    silver:
+      +schema: Silver
+      +tags:
+        - layer:Silver

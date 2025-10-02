@@ -1,0 +1,43 @@
+selectors:
+  - name: production
+    definition:
+      union:
+        - method: exposure
+          value: "sales"
+          parents: true
+
+#        - exclude:
+#            - "@tag:data_quality"
+#
+#  - name: production_changes
+#    definition:
+#      intersection:
+#        - method: selector
+#          value: production
+#        - method: state
+#          value: modified
+#          children: true
+#
+#  - name: propensity_model
+#    definition:
+#      union:
+#        - method: exposure
+#          value: propensity_model
+#          parents: true
+#        - exclude:
+#            - method: exposure
+#              value: "l1_model_3nf"
+#              parents: true
+#
+#  - name: all_models
+#    definition:
+#      method: fqn
+#      value: "*"
+#
+#  - name: dwh
+#    definition:
+#      method: fqn
+#      value: "*"
+#      exclude:
+#        - "@tag:nono"
+#        - "@tag:wip"
